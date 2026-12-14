@@ -2,7 +2,7 @@ const {chromium}=require("playwright");const assert=require("node:assert/strict"
 (async()=>{const browser=await chromium.launch({headless:true});try{
  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];page.on("pageerror",e=>errors.push(e.message));
  await page.goto("http://127.0.0.1:8070",{waitUntil:"networkidle"});
- assert.equal(await page.locator("#certs .tile").count(),4);assert.equal(await page.locator("#units details").count(),12);assert.equal(await page.locator("#interviews details").count(),26);
+ assert.equal(await page.locator("#toolCards .tile").count(),18);assert.equal(await page.locator("#chapters details").count(),16);await page.locator(".academy-nav a[href=\"#video\"]").click();assert.equal(new URL(page.url()).hash,"#video");await page.locator(".floating-home").click();assert.equal(new URL(page.url()).hash,"#home");assert.equal(await page.locator("#certs .tile").count(),4);assert.equal(await page.locator("#units details").count(),12);assert.equal(await page.locator("#interviews details").count(),26);
  await page.locator("#track").selectOption("PL-300");await page.locator("#mode").selectOption("study");await page.locator("#start").click();
  assert.match(await page.locator("#quiz").innerText(),/Question 1\/100/);
  const q=await page.locator("#quiz h3").innerText();const a=await page.evaluate(q=>NEXUS_BANK.find(x=>x.question===q).answer,q);
