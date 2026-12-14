@@ -1,0 +1,52 @@
+name: Edition 07 browser and warehouse acceptance
+on:
+  push:
+    branches: [reference-edition-07]
+    paths: ['edition07/**','.github/workflows/edition07-acceptance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: nexus_ci
+          POSTGRES_PASSWORD: ci-only-not-a-real-secret
+          POSTGRES_DB: nexus_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U nexus_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NEXUS_TEST_DSN: postgresql://nexus_ci:ci-only-not-a-real-secret@127.0.0.1:5432/nexus_ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node edition07/test_academy.cjs
+      - run: python -m unittest discover -s edition06 -p 'test_*.py' -v
+      - run: python -m pip install 'psycopg[binary]==3.2.6'
+      - run: python edition07/postgres_acceptance.py
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python -m http.server 8070 --bind 127.0.0.1 --directory edition07/public &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8070/ >/dev/null && break; sleep 1; done
+          node edition07/browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edition07-postgres-mart
+          path: postgres-mart.csv
+          retention-days: 7
