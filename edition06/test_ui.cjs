@@ -1,0 +1,16 @@
+const assert=require("node:assert/strict");const {parseCSV,compareCSV,grade}=require("./public/engine.js");require("./public/questions.js");
+const a="industry,revenue,profit,records\r\nBanking,100,30,1\nRetail,200,60,2\n";
+assert.equal(compareCSV(a,a).pass,true);
+assert.equal(compareCSV(a,a.replace("200","201")).pass,false);
+assert.equal(compareCSV(a,a.replace("Retail,200,60,2\n","")).pass,false);
+assert.throws(()=>compareCSV(a,a+"Banking,100,30,1\n"));
+assert.throws(()=>parseCSV('a,"unclosed'));
+assert.deepEqual(parseCSV('a,b\n"x,y","a""b"'),[["a","b"],["x,y",'a"b']]);
+assert.equal(compareCSV(a,a.replace("industry,revenue,profit,records","Industry,Total Revenue,Total Profit,Fact Records")).pass,true);
+assert.equal(NEXUS_TRACKS.length,4);assert.equal(NEXUS_QUESTIONS.length,40);
+assert.equal(new Set(NEXUS_QUESTIONS.map(q=>q.id)).size,40);
+for(const t of NEXUS_TRACKS)assert.equal(NEXUS_QUESTIONS.filter(q=>q.track===t.code).length,10);
+for(const q of NEXUS_QUESTIONS)assert.ok(q.options.length===4&&q.answer>=0&&q.answer<4&&q.explanation.length>0);
+const answers=Object.fromEntries(NEXUS_QUESTIONS.map(q=>[q.id,q.answer]));assert.equal(grade(NEXUS_QUESTIONS,answers).correct,40);
+assert.equal(grade(NEXUS_QUESTIONS,{}).correct,0);
+console.log("NEXUS06_JS 14 assertion groups passed (including all 40 question records)");
