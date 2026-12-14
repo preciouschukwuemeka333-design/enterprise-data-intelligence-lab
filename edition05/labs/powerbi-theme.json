@@ -1,0 +1,13 @@
+{
+  "name": "NEXUS Sapphire",
+  "dataColors": [
+    "#2563EB",
+    "#0D9488",
+    "#7C3AED",
+    "#CA8A04",
+    "#64748B"
+  ],
+  "background": "#F7FAFC",
+  "foreground": "#102136",
+  "tableAccent": "#2563EB"
+}
