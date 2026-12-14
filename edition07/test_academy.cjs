@@ -22,4 +22,8 @@ require("./public/masterclass.js");
 test("masterclass 16 complete chapters",()=>{assert.equal(NEXUS_MASTERCLASS.length,16);assert.ok(NEXUS_MASTERCLASS.every(c=>c.spoken.length>150&&c.visual.length>15));});
 test("official tools directory 18 links",()=>{assert.equal(NEXUS_TOOLS.length,18);assert.ok(NEXUS_TOOLS.every(t=>new URL(t.url).protocol==="https:"));});
 test("masterclass and tools DOM targets",()=>{const html=require("node:fs").readFileSync(__dirname+"/public/index.html","utf8");for(const id of ["home","software","video","toolCards","chapters","transcriptDownload"])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('src="masterclass-ui.js"'));});
+
+require("./public/masterclass-media.js");
+test("verified video timeline",()=>{assert.equal(NEXUS_VIDEO.chapters.length,16);assert.equal(NEXUS_VIDEO.captions,143);assert.equal(NEXUS_VIDEO.chapters[0].start,0);for(let i=1;i<16;i++)assert.equal(NEXUS_VIDEO.chapters[i-1].end,NEXUS_VIDEO.chapters[i].start);assert.ok(Math.abs(NEXUS_VIDEO.chapters[15].end-NEXUS_VIDEO.duration)<0.05);assert.equal(new URL(NEXUS_VIDEO.url).protocol,"https:");});
+test("video player markup",()=>{const html=require("node:fs").readFileSync(__dirname+"/public/index.html","utf8");for(const id of ["masterclassVideo","videoStatus","videoSpeed","videoChapters","nowChapter","openMasterclass"])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('src="masterclass-media.js"')&&html.includes('src="masterclass-player.js"'));});
 console.log("NEXUS07_TESTS "+checks+" groups passed");
