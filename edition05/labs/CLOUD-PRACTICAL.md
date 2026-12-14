@@ -1,0 +1,6 @@
+# Cloud practicals — do not execute paid steps without authorization
+AWS: use aws-bundle.zip from Edition 03 or this portal; extract into an empty folder. Review Athena SQL and use only your authorized bucket and role. Check pricing/budget before write. Example preview only: aws s3 sync ./nexus s3://YOUR_BUCKET/nexus/ --dryrun . No bucket, IAM principal, Athena query or Glue job is created automatically.
+Snowflake: use your own trial, without payment details if possible. Review credits/expiry; choose existing sandbox warehouse and schema, use snowflake.sql and upload curated.csv via Snowsight. Validate and suspend compute after use.
+Databricks: create Free Edition (not a paid trial); upload curated.parquet into your own volume; import spark_lab.py as a notebook. Invoke run(path,spark). Compare counts and mart totals to expected.json. Free Edition quotas and limitations apply.
+Local Spark: install a compatible JDK and PySpark in a separate environment; run python spark_lab.py /path/to/curated.parquet. No distributed cluster is provisioned. Neither Spark nor Snowflake cloud execution is part of Render tests.
+dbt: extract dbt_lab folder, install dbt-core==1.9.4 dbt-duckdb==1.9.2 duckdb==1.2.2 in a virtualenv. cd dbt_lab and run dbt build --profiles-dir . --project-dir . . The seed is included; repeat locally without a cloud warehouse.
