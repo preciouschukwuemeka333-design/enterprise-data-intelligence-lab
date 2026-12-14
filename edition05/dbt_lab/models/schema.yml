@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: stg_performance
+    columns:
+      - name: record_id
+        tests: [unique, not_null]
+      - name: industry
+        tests: [not_null]
+      - name: revenue
+        tests: [not_null]
+  - name: mart_industry
+    columns:
+      - name: industry
+        tests: [unique, not_null]
+  - name: mart_month
+    columns:
+      - name: period
+        tests: [unique, not_null]
