@@ -1,0 +1,13 @@
+"use strict";
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,"");const rows=[];let row=[],field="",quoted=false,closed=false;
+  for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++;}else if(c==='"'){quoted=false;closed=true;}else field+=c;continue;}
+  if(closed&&c!==","&&c!=="\n"&&c!=="\r")throw Error("Unexpected characters after quote");
+  if(c==='"'){if(field||closed)throw Error("Invalid quote");quoted=true;}else if(c===","){row.push(field);field="";closed=false;}else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(field);if(row.some(x=>x!==""))rows.push(row);row=[];field="";closed=false;}else field+=c;}
+  if(quoted)throw Error("Unclosed quote");row.push(field);if(row.some(x=>x!==""))rows.push(row);return rows;
+}
+const aliases={industry:["industry","sector"],revenue:["revenue","total revenue","sum(revenue)","sum of revenue"],profit:["profit","total profit","sum(profit)","sum of profit"],records:["records","fact records","count(record_id)","count of record_id"]};
+function mart(text){const rows=parseCSV(text);if(!rows.length)throw Error("Missing headers");const h=rows.shift().map(x=>x.trim().toLowerCase()),keys=Object.keys(aliases),indices=keys.map(k=>{const found=h.map((x,i)=>aliases[k].includes(x)?i:-1).filter(i=>i>=0);if(found.length!==1)throw Error("Expected exactly one column for "+k);return found[0];});const map=new Map();for(const r of rows){if(r.length!==h.length)throw Error("Inconsistent column count");const name=r[indices[0]].trim();if(!name||map.has(name))throw Error("Blank or duplicate industry: "+name);const values=indices.slice(1).map(i=>{const s=r[i].trim().replace(/[$,]/g,"");if(!/^-?\d+(?:\.0+)?$/.test(s))throw Error("Expected exact whole-dollar/count value");return BigInt(s.split(".")[0]);});if(values[2]<0n)throw Error("Negative record count");map.set(name,values);}return map;}
+function compareCSV(expected,actual){const a=mart(expected),b=mart(actual),errors=[];for(const k of [...new Set([...a.keys(),...b.keys()])].sort()){if(!a.has(k))errors.push(k+": unexpected");else if(!b.has(k))errors.push(k+": missing");else if(a.get(k).some((v,i)=>v!==b.get(k)[i]))errors.push(k+": expected "+a.get(k).join(", ")+"; actual "+b.get(k).join(", "));}return {pass:errors.length===0,expected:a.size,actual:b.size,errors};}
+function grade(questions,answers){let correct=0;const domains={};for(const q of questions){const d=domains[q.domain]||(domains[q.domain]={correct:0,total:0});d.total++;if(answers[q.id]===q.answer){correct++;d.correct++;}}return {correct,total:questions.length,domains};}
+if(typeof module!=="undefined")module.exports={parseCSV,compareCSV,grade};else Object.assign(globalThis,{parseCSV,compareCSV,grade});
