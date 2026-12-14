@@ -1,5 +1,5 @@
 """Build real dbt/DuckDB marts, reconciliation results and portable lab ZIP."""
-import csv,io,json,os,subprocess,sys,zipfile
+import csv,io,json,os,subprocess,sys,zipfile,shutil
 from pathlib import Path
 import duckdb
 ROOT=Path(__file__).resolve().parent
@@ -12,7 +12,7 @@ def prepare():
     seed=ROOT/"dbt_lab"/"seeds";seed.mkdir(exist_ok=True)
     c[["record_id","industry","region","period","revenue","cost","profit"]].to_csv(seed/"curated.csv",index=False)
     lab=ROOT/"dbt_lab"
-    subprocess.run([sys.executable,"-m","dbt.cli.main","build","--profiles-dir",".","--project-dir","."],cwd=lab,check=True)
+    subprocess.run([shutil.which("dbt") or "dbt","build","--profiles-dir",".","--project-dir","."],cwd=lab,check=True)
     results=json.loads((lab/"target"/"run_results.json").read_text())["results"]
     if not results or any(x["status"] not in ("success","pass") for x in results):raise RuntimeError("dbt gate failed")
     with duckdb.connect(str(lab/"nexus.duckdb"),read_only=True) as db:
