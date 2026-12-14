@@ -106,7 +106,7 @@ TABLES={"dim_industry","dim_region","dim_month","fact_performance","analytics","
 FUNCTIONS={"sum","avg","count","min","max","round","nullif","coalesce","ifnull","abs","lower","upper","length","substr","rank","dense_rank","row_number","lag","lead","total","typeof"}
 def authorize(action,arg1,arg2,dbname,source):
     if action==sqlite3.SQLITE_SELECT: return sqlite3.SQLITE_OK
-    if action==sqlite3.SQLITE_READ and dbname=="main" and arg1 in TABLES: return sqlite3.SQLITE_OK
+    if action==sqlite3.SQLITE_READ and (dbname=="main" or (dbname is None and arg2=="")) and arg1 in TABLES: return sqlite3.SQLITE_OK
     if action==sqlite3.SQLITE_FUNCTION and (arg2 or "").lower() in FUNCTIONS: return sqlite3.SQLITE_OK
     return sqlite3.SQLITE_DENY
 
