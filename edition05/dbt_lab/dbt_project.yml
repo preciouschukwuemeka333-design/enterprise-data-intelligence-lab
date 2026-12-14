@@ -1,0 +1,21 @@
+name: nexus_lab
+version: '1.0.0'
+config-version: 2
+profile: nexus_lab
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+models:
+  nexus_lab:
+    +materialized: table
+seeds:
+  nexus_lab:
+    curated:
+      +column_types:
+        record_id: varchar
+        industry: varchar
+        region: varchar
+        period: bigint
+        revenue: bigint
+        cost: bigint
+        profit: bigint
