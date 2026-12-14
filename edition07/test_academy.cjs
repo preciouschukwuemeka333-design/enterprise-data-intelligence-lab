@@ -17,4 +17,9 @@ test("readiness gates",()=>{const s=S(),qs=B.filter(q=>q.track==="PL-300"),a=Obj
 test("unanswered not counted as unique attempted",()=>{const s=S(),q=B[0];record(s,[q],{},q.track,"study","d");assert.equal(Object.keys(s.attempts).length,0);});
 test("tutorial structure and source editions",()=>{assert.equal(U.length,12);for(const u of U){assert.ok(u.steps.length>=3&&u.code&&u.expected&&u.evidence);assert.ok(["01","02","03","04","05","06"].includes(u.edition));}});
 test("interview prompts",()=>{assert.equal(NEXUS_INTERVIEW.length,26);assert.ok(NEXUS_INTERVIEW.every(q=>q.answer.length>40));});
+
+require("./public/masterclass.js");
+test("masterclass 16 complete chapters",()=>{assert.equal(NEXUS_MASTERCLASS.length,16);assert.ok(NEXUS_MASTERCLASS.every(c=>c.spoken.length>150&&c.visual.length>15));});
+test("official tools directory 18 links",()=>{assert.equal(NEXUS_TOOLS.length,18);assert.ok(NEXUS_TOOLS.every(t=>new URL(t.url).protocol==="https:"));});
+test("masterclass and tools DOM targets",()=>{const html=require("node:fs").readFileSync(__dirname+"/public/index.html","utf8");for(const id of ["home","software","video","toolCards","chapters","transcriptDownload"])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('src="masterclass-ui.js"'));});
 console.log("NEXUS07_TESTS "+checks+" groups passed");
