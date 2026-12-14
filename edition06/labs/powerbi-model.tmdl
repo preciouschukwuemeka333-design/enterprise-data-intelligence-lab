@@ -1,0 +1,46 @@
+/// Native TMDL script for a new empty Power BI Desktop model; not yet validated in Desktop.
+createOrReplace
+	table curated
+		measure 'Total Revenue' = SUM(curated[revenue])
+			formatString: $#,0
+		measure 'Total Profit' = SUM(curated[profit])
+			formatString: $#,0
+		measure 'Fact Records' = COUNTROWS(curated)
+		measure 'Margin %' = DIVIDE([Total Profit], [Total Revenue])
+			formatString: 0.00%
+		column record_id
+			dataType: string
+			sourceColumn: record_id
+			summarizeBy: none
+		column industry
+			dataType: string
+			sourceColumn: industry
+			summarizeBy: none
+		column region
+			dataType: string
+			sourceColumn: region
+			summarizeBy: none
+		column revenue
+			dataType: int64
+			sourceColumn: revenue
+		column profit
+			dataType: int64
+			sourceColumn: profit
+		column date
+			dataType: dateTime
+			sourceColumn: date
+			summarizeBy: none
+		column year
+			dataType: int64
+			sourceColumn: year
+			summarizeBy: none
+		partition curated = m
+			mode: import
+			source =
+					let
+						Source = Csv.Document(File.Contents("C:\NEXUS\curated.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),
+						Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),
+						Selected = Table.SelectColumns(Headers,{"record_id","industry","region","revenue","profit","date","year"}),
+						Typed = Table.TransformColumnTypes(Selected,{{"record_id",type text},{"industry",type text},{"region",type text},{"revenue",Int64.Type},{"profit",Int64.Type},{"date",type date},{"year",Int64.Type}},"en-US")
+					in
+						Typed
