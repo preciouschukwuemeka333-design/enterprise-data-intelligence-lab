@@ -1,0 +1,7 @@
+generated/
+dbt_lab/seeds/
+dbt_lab/target/
+dbt_lab/logs/
+dbt_lab/*.duckdb*
+__pycache__/
+.env
