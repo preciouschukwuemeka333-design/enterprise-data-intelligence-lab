@@ -1,0 +1,4 @@
+-r ../edition03/requirements.txt
+dbt-core==1.9.4
+dbt-duckdb==1.9.2
+duckdb==1.2.2
