@@ -1,0 +1,6 @@
+Tableau calculated fields (create individually)
+Profit: SUM([revenue])-SUM([cost])
+Margin: IF SUM([revenue])=0 THEN NULL ELSE SUM([profit])/SUM([revenue]) END
+Fact Records: COUNT([record_id])
+Monthly Revenue: SUM([revenue])
+Format Margin as percentage. Use date as continuous month, not month-of-year alone.
