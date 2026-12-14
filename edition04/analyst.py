@@ -6,7 +6,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics.pairwise import cosine_similarity
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"edition03"))
+sys.path.append(str(Path(__file__).resolve().parents[1]/"edition03"))
 from pipeline import extract,transform,INDUSTRIES,REGIONS
 TRAIN={
 "revenue":["total revenue","how much revenue did we earn","show sales turnover","what are our sales","revenue for banking","calculate gross revenue","total sales by region"],
