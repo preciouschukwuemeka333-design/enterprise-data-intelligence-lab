@@ -1,0 +1,10 @@
+// Create one measure at a time in Power BI Desktop. Name the imported table curated.
+Total Revenue = SUM(curated[revenue])
+Total Profit = SUM(curated[profit])
+Margin % = DIVIDE([Total Profit], [Total Revenue])
+Fact Records = COUNTROWS(curated)
+Service Incidents = SUM(curated[incidents])
+// Calendar table (New Table):
+Calendar = CALENDAR(DATE(2023,1,1), DATE(2025,12,31))
+// Connect Calendar[Date] 1:* curated[date], mark Calendar as date table.
+// Prior-year Revenue = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(Calendar[Date]))
