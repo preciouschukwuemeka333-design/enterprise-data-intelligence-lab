@@ -1,0 +1,37 @@
+name: Edition 06 integration acceptance
+on:
+  push:
+    branches: [reference-edition-06]
+    paths: ['edition06/**', '.github/workflows/edition06-acceptance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SPARK_LOCAL_IP: 127.0.0.1
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s edition06 -p 'test_*.py' -v
+      - run: node edition06/test_ui.cjs
+      - run: python -m pip install -r edition06/requirements-acceptance.txt
+      - run: python edition06/aws_contract.py
+      - run: python edition06/spark_acceptance.py edition06/public/download/curated.csv edition06/public/download/expected-industry.csv spark-output.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edition06-spark-mart
+          path: spark-output.csv
+          retention-days: 7
