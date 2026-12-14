@@ -1,0 +1,3 @@
+# Power BI Desktop native project
+Create a new blank report; extract curated.csv to C:\NEXUS or edit the path in powerbi-model.tmdl. Paste into TMDL view, preview, apply, refresh. If rejected, use edition05/powerquery.m and edition05/measures.dax. Native TMDL execution remains unverified.
+Create table visual industry, Total Revenue, Total Profit, Fact Records. Disable totals for export. Add three KPI cards, date trend and industry/region/year slicers. Banking/North/2024 must have 12 records, revenue $2,384,000 and profit $772,439. Clear filters; export summarized industry CSV and compare using Edition 06. Save native PBIX/PBIP locally. No paid workspace needed.
