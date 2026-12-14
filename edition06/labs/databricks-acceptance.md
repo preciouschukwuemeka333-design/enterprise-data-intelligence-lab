@@ -1,0 +1,2 @@
+# Databricks Free Edition / local Spark
+Use authorized Free Edition workspace, upload curated.csv and expected-industry.csv to a volume, import spark_acceptance.py and acceptance.py. Call run(source_path, expected_path, output_path, spark) with current SparkSession. For local Spark use Python 3.11 and Java 17: pip install -r requirements-acceptance.txt; python spark_acceptance.py curated.csv expected-industry.csv spark-output.csv. Export mart and compare. Local CI does not verify Databricks connectivity.
