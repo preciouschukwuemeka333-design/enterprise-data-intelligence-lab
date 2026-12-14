@@ -1,0 +1,2 @@
+# Acceptance protocol
+All 10 industry rows must match exact revenue, profit and count. Dataset is synthetic, 1440 unique rows, $413,999,000 revenue, $130,397,333 profit, 31.50% margin. Scoped check Banking/North/2024: 12 rows, $2,384,000 revenue, $772,439 profit. Keep native workbook/notebook evidence separately; comparator verifies values, not provenance. No real AWS calls in Stubber tests. No paid provisioning.
