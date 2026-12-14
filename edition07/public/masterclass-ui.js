@@ -1,0 +1,6 @@
+"use strict";
+(()=>{const by=id=>document.getElementById(id),make=(tag,value)=>{const e=document.createElement(tag);e.textContent=value;return e;};
+for(const t of NEXUS_TOOLS){const c=make("div","");c.className="tile";const a=make("a","Open official installer / service ↗");a.href=t.url;a.target="_blank";a.rel="noopener noreferrer";c.append(make("h3",t.name),make("p",t.note),a);by("toolCards").append(c);}
+for(const c of NEXUS_MASTERCLASS){const d=make("details","");d.append(make("summary",c.title),make("h3","Narration"),make("p",c.spoken),make("h3","Visual plan"),make("p",c.visual));by("chapters").append(d);}
+by("transcriptDownload").addEventListener("click",()=>{const text=NEXUS_MASTERCLASS.map(c=>c.title+"\n\n"+c.spoken+"\n\nVISUAL PLAN: "+c.visual).join("\n\n"+("-".repeat(40))+"\n\n");const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="nexus-data-intelligence-masterclass-script.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+const home=make("a","↑ Academy home");home.href="#home";home.className="floating-home";home.setAttribute("aria-label","Return to academy landing page");document.body.append(home);})();
