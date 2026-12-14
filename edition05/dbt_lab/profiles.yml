@@ -1,0 +1,7 @@
+nexus_lab:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: nexus.duckdb
+      threads: 1
